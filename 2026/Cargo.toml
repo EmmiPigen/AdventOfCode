@@ -3,6 +3,10 @@ name = "advent-of-code-2026"
 version = "0.1.0"
 edition = "2024"
 
+
+# ![allow(dead_code)]
+
+
 [dependencies]
 itertools = "0.15.0"
 pathfinding = "4.17.0"

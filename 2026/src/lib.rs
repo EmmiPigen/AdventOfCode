@@ -1,18 +1,22 @@
-use std::path::Path;
+// use std::path::{self, Path};
 use std::{fs, println};
 
 pub fn read_file(path: &str) -> String {
     fs::read_to_string(path).expect("Failed to read file")
 }
 
-pub fn parse_lines(input: &str) -> Vec<&str> {
-    input.lines().filter(|line| !line.is_empty()).collect()
+pub fn parse_lines(input: &str) -> Vec<String> {
+    input.lines().map(String::from).collect()
 }
 
 pub fn print_lines(lines: &[&str]) {
     for line in lines {
         println!("{}", line);
     }
+}
+
+pub fn process_file(path: &str) -> Vec<String> {
+  read_file(path).lines().map(String::from).collect()
 }
 
 pub fn quicksort<T: Ord>(mut arr: Vec<T>) -> Vec<T> {
