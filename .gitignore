@@ -1,6 +1,12 @@
+.order
+.vscode/
+
+
 # Ignore all files in the puzzleInput directories
 2025/input/
 2024/input/
+**/sample*.txt
+2026/**/input.txt
 
 
 #Ignore TypeScript project files
@@ -8,10 +14,12 @@ tsconfig.json
 package-lock.json
 package.json
 
-
 # Ignore node modules
 node_modules/
 
-.vscode/
 2025/dec10/attempt1
 2025/dec10/part2.ts
+
+# Rust stuff 
+**/target/
+**/*.rs.bk
