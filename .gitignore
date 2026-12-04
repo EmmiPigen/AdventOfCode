@@ -23,3 +23,7 @@ node_modules/
 # Rust stuff 
 **/target/
 **/*.rs.bk
+
+# Python stuff
+**/__pycache__/
+.venv/
