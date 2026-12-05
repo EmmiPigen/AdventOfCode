@@ -30,23 +30,6 @@ def part_one(lines: list[str]):
             # print(f"     Inst: {inst}")
             break
 
-            # should_break = False
-            # for list in lists:
-            #     l = set(list)
-            #     print(l)
-            #     if len(l) > 2 or (len(l) == 2 and "?" not in l):
-            #         print("Not all matching")
-            #         break
-
-            #     if (len(l) == 2 and "?" in l) or len(l) == 1:
-            #         should_break = True
-
-            # if should_break:
-            #     print("Breaking")
-            #     break
-
-            # inst += len(lists)
-
     return inst
     pass
 
@@ -55,7 +38,6 @@ def part_two(lines: list[str]):
     line = ""
     for l in lines:
         line += l
-    
 
     return part_one([line])
     pass
