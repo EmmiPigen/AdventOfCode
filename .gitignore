@@ -6,7 +6,7 @@
 2025/input/
 2024/input/
 **/sample*.txt
-2026/**/input.txt
+**/input.txt
 
 
 #Ignore TypeScript project files
