@@ -4,7 +4,7 @@ from time import time
 
 
 DIR = Path(__file__).resolve().parent
-sys.path.append(str(DIR.parent))
+sys.path.append(str(DIR.parents[1]))
 
 from utils import print_lines, read_lines, grid_print  # noqa: E402
 

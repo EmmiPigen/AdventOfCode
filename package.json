@@ -1,0 +1,13 @@
+{
+  "type": "module",
+  "dependencies": {
+    "chart.js": "^4.5.1",
+    "denque": "^2.1.0",
+    "typescript": "^5.9.3",
+    "z3-solver": "^4.15.4"
+  },
+  "devDependencies": {
+    "@types/chart.js": "^2.9.41",
+    "@types/node": "^24.10.1"
+  }
+}

@@ -1,29 +1,23 @@
+# Editor / local workspace
 .order
 .vscode/
 
-
-# Ignore all files in the puzzleInput directories
-2025/input/
-2024/input/
-**/sample*.txt
+# Puzzle and sample inputs (per Advent of Code guidelines)
 **/input.txt
+**/sample*.txt
+**/inputTest*.txt
 
-
-#Ignore TypeScript project files
-tsconfig.json
-package-lock.json
-package.json
-
-# Ignore node modules
+# Node / TypeScript
 node_modules/
 
-2025/dec10/attempt1
-2025/dec10/part2.ts
-
-# Rust stuff 
+# Rust
 **/target/
 **/*.rs.bk
 
-# Python stuff
+# Python
 **/__pycache__/
 .venv/
+
+# Local WIP / scratch attempts
+2025/day10/attempt1
+2025/day10/part2.ts

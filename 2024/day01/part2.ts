@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 
-const file: string = fs.readFileSync("2024/input/dec1.txt", 'utf-8');
+const file: string = fs.readFileSync("2024/day01/input.txt", 'utf-8');
 const lines: string[] = file.split("\n");
 
 lines.forEach((line, index) => { //Remove \r from each line
