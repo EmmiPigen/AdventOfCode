@@ -26,11 +26,12 @@ if __name__ == "__main__":
     
     ts = time()
     print("Part 1:", part_one(lines))
-    print(f"runtime: {time() - ts:.4f}s")
+    print(f"Runtime for Part 1: {time() - ts:.4f}s")
+
     
-    ts = time()
+    # ts = time()
     # print("Part 2:", part_two(lines))
-    print(f"runtime: {time() - ts:.4f}s")
+    # print(f"Runtime for Part 2: {time() - ts:.4f}s")
 '''
 
 
