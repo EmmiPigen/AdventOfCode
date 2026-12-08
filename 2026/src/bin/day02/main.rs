@@ -1,7 +1,4 @@
-use std::vec;
-
 use advent_of_code_2026::*;
-use itertools::Itertools;
 
 fn part_one(line: &String) -> usize {
     let patt = "roygbv";
