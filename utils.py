@@ -19,7 +19,7 @@ def print_lines(lines: list[str]) -> None:
 def quicksort(arr: list[Any]) -> list[Any]:
     if len(arr) <= 1:
         return list(arr)
-    
+
     pivot = arr.pop(0)
     left = []
     right = []
@@ -32,11 +32,24 @@ def quicksort(arr: list[Any]) -> list[Any]:
 
     sorted_left = quicksort(left)
     sorted_right = quicksort(right)
-    
+
     return sorted_left + pivot + sorted_right
 
+
+def make_grid(lines: list[str]):
+    grid = []
+
+    for line in lines:
+        l = []
+        for char in list(line):
+            l.append(char)
+        grid.append(l)
+
+    return grid
+    pass
 
 
 def grid_print(grid: list[list[Any]]) -> None:
     for row in grid:
-        print("".join(str(cell) for cell in row))
+        print(row)
+        # print("".join(str(cell) for cell in row))
