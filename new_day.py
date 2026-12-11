@@ -10,7 +10,7 @@ from time import time
 DIR = Path(__file__).resolve().parent
 sys.path.append(str(DIR.parents[1]))
 
-from utils import print_lines, read_lines, grid_print  # noqa: E402
+from utils import print_lines, read_lines  # noqa: E402
 
 
 def part_one(lines: list[str]):
