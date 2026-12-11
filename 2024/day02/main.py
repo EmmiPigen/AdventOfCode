@@ -204,8 +204,8 @@ if __name__ == "__main__":
 
     ts = time()
     print("Part 1:", part_one(lines))
-    print(f"Runtime for Part 1: {(time() - ts) * 1000:.4f}ms")
+    print(f"Runtime for Part 1: {(time() - ts) * 1000:.2f} ms")
 
     ts = time()
     print("Part 2:", part_two(lines))
-    print(f"Runtime for Part 2: {(time() - ts) * 1000:.4f}ms")
+    print(f"Runtime for Part 2: {(time() - ts) * 1000:.2f} ms")
