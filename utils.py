@@ -53,3 +53,12 @@ def grid_print(grid: list[list[Any]]) -> None:
     for row in grid:
         print(row)
         # print("".join(str(cell) for cell in row))
+
+
+COLORS = {
+    "#": "\033[90m#\033[0m",  # Dim gray walls
+    ".": "\033[37m.\033[0m",  # Light dots
+    "S": "\033[92mS\033[0m",  # Bright green start
+    "E": "\033[91mE\033[0m",  # Bright red end
+    "O": "\033[93mO\033[0m",  # Yellow path/visited
+}
