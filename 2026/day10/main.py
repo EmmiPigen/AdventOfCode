@@ -179,7 +179,7 @@ def simultaneous_moves(grid: list[list[str]], starts: list[tuple[int, int]], end
 
     g_score = defaultdict(lambda: float("inf"))
     g_score[start_state] = 0
-    
+
     start_f = heuristic(start_state, dist)
     # map of (integer f -> list of states)
     buckets = defaultdict(list)
@@ -188,7 +188,7 @@ def simultaneous_moves(grid: list[list[str]], starts: list[tuple[int, int]], end
 
     closed_set = set()
     remaining_in_buckets = 1
-    
+
     while remaining_in_buckets > 0:
         while not buckets[current_f]:
             current_f = current_f + 1
@@ -247,12 +247,11 @@ if __name__ == "__main__":
     # lines = read_lines(DIR / "sample.txt", skip_empty=False)
     lines = read_lines(DIR / "input.txt", skip_empty=False)
     lines.append([])
-    # print_lines(lines)
 
     ts = time()
     print("Part 1:", part_one(lines))
-    print(f"Runtime for Part 1: {time() - ts:.4f}s")
+    print(f"Runtime for Part 1: {(time() - ts) * 1000:.2f} ms")
 
     ts = time()
     print("Part 2:", part_two(lines))
-    print(f"Runtime for Part 2: {time() - ts:.4f}s")
+    print(f"Runtime for Part 2: {(time() - ts) * 1000:.2f} ms")

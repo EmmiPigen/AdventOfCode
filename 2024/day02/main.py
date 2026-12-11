@@ -78,18 +78,18 @@ def part_one(lines: list[str]):
 
 def check_safe_dir(levels: list[int]):
     l1, l2 = levels[0:2]
-    print(f"\tChecking safe dir for {l1}, {l2}")
+    # print(f"\tChecking safe dir for {l1}, {l2}")
     res = l2 - l1
 
     match res:
         case 0:
-            print("\t\tEqual levels, not safe")
+            # print("\t\tEqual levels, not safe")
             return "e", levels
         case res if res > 0 and res <= 3:
-            print("\t\tIncreasing, and in safe steps")
+            # print("\t\tIncreasing, and in safe steps")
             return "i", levels
         case res if res < 0 and abs(res) <= 3:
-            print("\t\tDecreasing, and in safe steps")
+            # print("\t\tDecreasing, and in safe steps")
             return "d", levels
 
     return "e", levels
@@ -99,12 +99,12 @@ def check_safe_dir(levels: list[int]):
 def check_if_safe(levels: list[int]):
     global fixed
     dir, levels = check_safe_dir(levels)
-    print("Returned dir:", dir, "levels:", levels)
+    # print("Returned dir:", dir, "levels:", levels)
     if dir == "e" and fixed:
         # print("\tReport is not safe, even after fixing")
         return False
     elif dir == "e" and not fixed:
-        print("\tReport is not safe, but attempting to fix")
+        # print("\tReport is not safe, but attempting to fix")
         fixed = True
         # remove the first level and check again
         return check_if_safe(levels[1:]) or check_if_safe(levels[0:1] + levels[2:])
@@ -115,22 +115,22 @@ def check_if_safe(levels: list[int]):
 
         for i in range(len(levels) - 2):
             lx, ly = levels[i + 1], levels[i + 2]
-            print("\tComparing:", lx, ly)
+            # print("\tComparing:", lx, ly)
             res = ly - lx
 
             match res:
                 case res if res in valid_steps:
-                    print("\t\tValid step")
+                    pass
+                    # print("\t\tValid step")
                 case res if res not in valid_steps:
                     if fixed:
-                        print(
-                            "\t\tInvalid step, and already fixed, report is not safe")
+                        # print("\t\tInvalid step, and already fixed, report is not safe")
                         return False
                     if not fixed:
-                        print("\t\tInvalid step, but not fixed yet, fixing")
+                        # print("\t\tInvalid step, but not fixed yet, fixing")
                         fixed = True
                         # Removing lx
-                        print("\t\tRemoving level:", lx)
+                        # print("\t\tRemoving level:", lx)
                         return check_if_safe(levels[0:i + 1] + levels[i + 2:]) or check_if_safe(levels[0:i + 2] + levels[i + 3:]) or (i == 0 and check_if_safe(levels[1:]))
 
     else:
@@ -151,7 +151,7 @@ def part_two(lines: list[str]):
     for line in lines:
         fixed = False
         levels = [int(x) for x in line.split(" ")]
-        print(f"Line {lines.index(line) + 1}: {levels}")
+        # print(f"Line {lines.index(line) + 1}: {levels}")
         is_safe = check_if_safe(levels)
 
         # print("Line number:", lines.index(line))
@@ -186,10 +186,11 @@ def part_two(lines: list[str]):
         #             break
 
         if is_safe:
-            print(f"Report {lines.index(line) + 1} is safe")
+            # print(f"Report {lines.index(line) + 1} is safe")
             safe += 1
         if not is_safe:
-            print(f"Report {lines.index(line) + 1} is not safe")
+            # print(f"Report {lines.index(line) + 1} is not safe")
+            pass
 
     return safe
 
@@ -203,8 +204,8 @@ if __name__ == "__main__":
 
     ts = time()
     print("Part 1:", part_one(lines))
-    print(f"Runtime for Part 1: {time() - ts:.4f}s")
+    print(f"Runtime for Part 1: {(time() - ts) * 1000:.4f}ms")
 
     ts = time()
     print("Part 2:", part_two(lines))
-    print(f"Runtime for Part 2: {time() - ts:.4f}s")
+    print(f"Runtime for Part 2: {(time() - ts) * 1000:.4f}ms")

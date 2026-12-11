@@ -1,5 +1,6 @@
 import sys
 from pathlib import Path
+from time import time
 
 DIR = Path(__file__).resolve().parent
 sys.path.append(str(DIR.parents[1]))
@@ -117,10 +118,13 @@ def part_two(lines: list[str]):
 
 
 if __name__ == "__main__":
-    # line = read_lines(DIR / "sample.txt")
-    line = read_lines(DIR / "input.txt")
-    lines = line[0].split(" ")
-    # print_lines(lines)
+    # lines = read_lines(DIR / "sample.txt")
+    lines = read_lines(DIR / "input.txt")
 
+    ts = time()
     print("Part 1:", part_one(lines))
+    print(f"Runtime for Part 1: {(time() - ts) * 1000:.2f} ms")
+
+    ts = time()
     print("Part 2:", part_two(lines))
+    print(f"Runtime for Part 2: {(time() - ts) * 1000:.2f} ms")

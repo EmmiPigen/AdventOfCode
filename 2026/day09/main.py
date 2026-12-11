@@ -304,16 +304,15 @@ def part_two(mainboard_p1: list[list[str]]):
 if __name__ == "__main__":
     # lines = read_lines(DIR / "sample.txt")
     lines = read_lines(DIR / "input.txt")
-    # print_lines(lines)
 
     ts = time()
     p1 = part_one(lines)
     print("Part 1:", p1[0])
-    print(f"Runtime for Part 1: {time() - ts:.4f}s")
+    print(f"Runtime for Part 1: {(time() - ts) * 1000:.2f} ms")
 
     ts = time()
     print("Part 2:", part_two(p1[1]))
-    print(f"Runtime for Part 2: {time() - ts:.4f}s")
+    print(f"Runtime for Part 2: {(time() - ts) * 1000:.2f} ms")
 
 
 # left_connects_left = ["F", "L", "-"]

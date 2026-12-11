@@ -91,6 +91,7 @@ def reverse_input(r, input):
             return (int(input[0]) - r[1], int(input[0]) - r[0])
     pass
 
+
 def merge_ranges(ranges: list[tuple[int, int]]) -> list[tuple[int, int]]:
     if not ranges:
         return []
@@ -104,6 +105,7 @@ def merge_ranges(ranges: list[tuple[int, int]]) -> list[tuple[int, int]]:
             merged.append((lo, hi))
     return merged
 
+
 def dfs(inputs: dict, conds: dict, acc):
     visited = set()
     # visited.add(start)
@@ -113,19 +115,18 @@ def dfs(inputs: dict, conds: dict, acc):
 
         for r in acc:
             rev = reverse_input(r, inputs[i])
-            
+
             if i not in conds:
-                next_ranges.append(rev)        
+                next_ranges.append(rev)
             elif i in conds:
                 op, t = conds[i][0], int(conds[i][1])
 
-                if op == "<": 
-                    taken =  (rev[0], min(rev[1], t - 1))
+                if op == "<":
+                    taken = (rev[0], min(rev[1], t - 1))
                     skipped = (max(r[0], t), r[1])
                 if op == ">":
                     taken = (max(rev[0], t + 1), rev[1])
                     skipped = (r[0], min(r[1], t))
-
 
                 if taken[0] <= taken[1]:
                     next_ranges.append(taken)
@@ -133,6 +134,7 @@ def dfs(inputs: dict, conds: dict, acc):
                     next_ranges.append(skipped)
         acc = merge_ranges(next_ranges)
     return acc
+
 
 def part_two(lines: list[str]):
     rev_lines = lines[::-1]
@@ -168,15 +170,14 @@ def run_path(lines, start):
 if __name__ == "__main__":
     # lines = read_lines(DIR / "sample.txt")
     lines = read_lines(DIR / "input.txt")
-    # print_lines(lines)
 
     ts = time()
     print("Part 1:", part_one(lines))
-    print(f"Runtime for Part 1: {time() - ts:.4f}s")
+    print(f"Runtime for Part 1: {(time() - ts) * 1000:.2f} ms")
 
     ts = time()
     print("Part 2:", part_two(lines))
-    print(f"Runtime for Part 2: {time() - ts:.4f}s")
+    print(f"Runtime for Part 2: {(time() - ts) * 1000:.2f} ms")
 
 
 # # Original attempt
